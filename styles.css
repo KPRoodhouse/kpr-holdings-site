@@ -78,6 +78,12 @@ img { max-width: 100%; display: block; }
 
 .nav a:hover { color: var(--red-bright); }
 
+.header-ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .nav-cta {
   display: inline-block;
 }
@@ -455,6 +461,8 @@ a.contact-value:focus-visible {
 
 @media (max-width: 780px) {
   .nav { display: none; }
+  .header-ctas { gap: 8px; }
+  .header-ctas .btn { padding: 10px 16px; font-size: 0.85rem; }
   .about-inner { grid-template-columns: 1fr; }
   .hero { padding: 90px 0 70px; }
   .lines-section, .about, .contact { padding: 70px 0; }
