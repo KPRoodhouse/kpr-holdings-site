@@ -194,62 +194,134 @@ img { max-width: 100%; display: block; }
 .section-title.center { text-align: center; }
 .section-title.light { color: var(--white); }
 
-/* ---------- Services ---------- */
+/* ---------- Services / Lines of Business ---------- */
 
-.services {
-  padding: 100px 0;
-  background: var(--grey-light);
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-}
-
-.card {
+.lines-section {
   background: var(--white);
-  border: 1px solid #e7e5e2;
-  border-top: 4px solid var(--red-bright);
-  padding: 32px 28px;
-  border-radius: 4px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  padding-top: 100px;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+.lines-head {
+  text-align: center;
 }
 
-.card-number {
-  font-family: var(--font-head);
-  font-weight: 900;
-  font-size: 1.6rem;
-  color: var(--red-bright);
-  opacity: 0.55;
+.lines-logo {
+  display: block;
+  width: 0%;
+  max-width: 460px;
+  margin: 0 auto 0;
+  opacity: 0;
+  will-change: width, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines-logo {
+    width: 100%;
+    margin-bottom: 28px;
+    opacity: 1;
+  }
+}
+
+.lines-row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.line-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  padding: 24px;
+  text-align: left;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.line-panel:last-child { border-bottom: none; }
+
+.line-panel:nth-child(1) { background: var(--black); }
+.line-panel:nth-child(2) { background: var(--red-deep); }
+.line-panel:nth-child(3) { background: var(--grey-dark); }
+.line-panel:nth-child(4) { background: var(--red-bright); }
+
+.line-head-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: margin-bottom 0.3s ease;
+}
+
+.line-panel.is-active .line-head-row {
   margin-bottom: 14px;
 }
 
-.card h3 {
+.line-toggle {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.line-toggle::before,
+.line-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.line-toggle::before {
+  width: 14px;
+  height: 2px;
+}
+
+.line-toggle::after {
+  width: 2px;
+  height: 14px;
+  transition: transform 0.3s ease;
+}
+
+.line-panel.is-active .line-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.line-title {
   font-family: var(--font-head);
+  font-weight: 900;
   font-size: 1.15rem;
-  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+  transition: font-size 0.3s ease;
 }
 
-.card p {
-  color: var(--grey-dark);
-  font-size: 0.95rem;
+.line-panel.is-active .line-title {
+  font-size: 1.4rem;
 }
 
-.card-future {
-  border-top-color: var(--grey-mid);
-  background: transparent;
-  border-style: dashed;
-  border-width: 1px;
-  border-top-width: 4px;
+.line-detail {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease 0.1s;
 }
 
-.card-future .card-number { color: var(--grey-mid); opacity: 1; }
+.line-panel.is-active .line-detail {
+  max-height: 300px;
+  opacity: 1;
+}
+
+.line-detail p {
+  font-size: 0.98rem;
+  color: rgba(255,255,255,0.88);
+  max-width: 400px;
+}
 
 /* ---------- About ---------- */
 
@@ -349,6 +421,19 @@ img { max-width: 100%; display: block; }
   font-size: 1.05rem;
 }
 
+.contact-card-links {
+  cursor: default;
+}
+
+a.contact-value {
+  transition: color 0.15s ease;
+}
+
+a.contact-value:hover,
+a.contact-value:focus-visible {
+  color: var(--red-bright);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -372,5 +457,10 @@ img { max-width: 100%; display: block; }
   .nav { display: none; }
   .about-inner { grid-template-columns: 1fr; }
   .hero { padding: 90px 0 70px; }
-  .services, .about, .contact { padding: 70px 0; }
+  .lines-section, .about, .contact { padding: 70px 0; }
+
+  .line-panel { padding: 20px 24px; }
+  .line-title { font-size: 1.05rem; }
+  .line-panel.is-active .line-title { font-size: 1.2rem; }
+  .line-panel.is-active .line-detail { max-height: 360px; }
 }
